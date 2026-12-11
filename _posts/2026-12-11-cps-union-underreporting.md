@@ -268,6 +268,7 @@ display(
       ),
       Plot.lineY(
         cf.filter((d) => d.kind !== "CPS"),
+        {
           x: "year",
           y: "rate",
           stroke: "measure",
