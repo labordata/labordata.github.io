@@ -2,6 +2,7 @@
 //
 //   node _reactive/email.mjs _posts/2026-12-11-some-post.md            # files only
 //   node _reactive/email.mjs _posts/2026-12-11-some-post.md --draft    # + Buttondown draft
+//   node _reactive/email.mjs _posts/... --update em_xxx   # refresh an existing draft in place
 //   node _reactive/email.mjs _posts/... --from http://127.0.0.1:4000/2026/12/11/some-post.html
 //
 // Email clients can't run the reactive cells, so each cell's rendered output is
@@ -26,12 +27,14 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const API = "https://api.buttondown.com/v1";
 
 const args = process.argv.slice(2);
-const postPath = args.find((a) => !a.startsWith("--"));
-const draft = args.includes("--draft");
+const postPath = args.find((a, i) => !a.startsWith("--") && !["--from", "--update"].includes(args[i - 1]));
+const updIdx = args.indexOf("--update");
+const update = updIdx >= 0 ? args[updIdx + 1] : null;
+const draft = args.includes("--draft") || !!update;
 const fromIdx = args.indexOf("--from");
 const from = fromIdx >= 0 ? args[fromIdx + 1] : null;
 if (!postPath) {
-  console.error("usage: node _reactive/email.mjs <_posts/file.md> [--from URL] [--draft]");
+  console.error("usage: node _reactive/email.mjs <_posts/file.md> [--from URL] [--draft | --update EMAIL_ID]");
   process.exit(1);
 }
 
@@ -122,7 +125,7 @@ const render = (src) => {
     })
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-  return `*This is also [on the web](${postUrl}), where the charts are interactive.*\n\n${md}\n`;
+  return `${md}\n`;
 };
 writeFileSync(join(out, "email.md"), render((f) => f));
 writeFileSync(join(out, "subject.txt"), `${title}\n`);
@@ -157,8 +160,16 @@ const email = {
   canonical_url: postUrl,
   ...(description ? { description } : {}),
 };
-const r = await fetch(`${API}/emails`, {
-  method: "POST",
+if (update) {
+  // Only ever touch an email Buttondown says is still a draft.
+  const cur = await fetch(`${API}/emails/${update}`, { headers: auth });
+  const c = await cur.json().catch(() => ({}));
+  if (!cur.ok) throw new Error(`fetch ${update}: ${cur.status} ${JSON.stringify(c)}`);
+  if (c.status !== "draft") throw new Error(`${update} is "${c.status}", not a draft; not touching it`);
+  delete email.status; // PATCH changes only the fields sent
+}
+const r = await fetch(update ? `${API}/emails/${update}` : `${API}/emails`, {
+  method: update ? "PATCH" : "POST",
   headers: { ...auth, "Content-Type": "application/json" },
   body: JSON.stringify(email),
 });
@@ -166,4 +177,4 @@ const res = await r.json().catch(() => ({}));
 if (!r.ok) throw new Error(`create email: ${r.status} ${JSON.stringify(res)}`);
 if (res.status !== "draft")
   throw new Error(`!!! Buttondown returned status "${res.status}", not "draft" (id ${res.id}). Check Buttondown now.`);
-console.log(`Buttondown draft created: "${res.subject}" (id ${res.id}). Review and send it from Buttondown's Drafts.`);
+console.log(`Buttondown draft ${update ? "updated" : "created"}: "${res.subject}" (id ${res.id}). Review and send it from Buttondown's Drafts.`);
