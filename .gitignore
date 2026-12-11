@@ -13,3 +13,6 @@ _site/
 
 # chart snapshot cache (persisted via CI cache, not committed)
 .snapshot-cache/
+
+# newsletter emails built by _reactive/email.mjs
+/_email/
