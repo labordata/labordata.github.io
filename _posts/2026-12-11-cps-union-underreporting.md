@@ -167,28 +167,33 @@ display(
   Plot.plot({
     title: "Railroad engineers and conductors",
     caption:
-      "The band is our estimate of the true share covered: union-shop agreements cover Class I and Amtrak crews, and short lines are partly union. Dots are single years of the CPS; the line is a three-year average.",
+      "The band is our estimate of the true share who are members: union-shop agreements require Class I and Amtrak crews to join a union, and short lines are partly union. Dots are single years of the CPS; the line is a three-year average.",
     height: 300,
     y: {
-      label: "share covered",
+      label: "share members",
       grid: true,
       tickFormat: ".0%",
       domain: [0.5, 1],
     },
     x: { label: null, tickFormat: "d" },
+    color: {
+      legend: true,
+      domain: ["members (CPS)", "true members"],
+      range: ["#c0392b", "#f1b8b0"],
+    },
     marks: [
       Plot.rectY([{}], {
         x1: 1983,
         x2: 2025,
         y1: railLo,
         y2: railHi,
-        fill: "#9ecae1",
+        fill: "#f1b8b0",
         fillOpacity: 0.6,
       }),
       Plot.dot(rail, {
         x: "year",
-        y: "covered",
-        fill: "#2c7fb8",
+        y: "members",
+        fill: "#c0392b",
         r: 2,
         fillOpacity: 0.5,
       }),
@@ -196,7 +201,7 @@ display(
         rail,
         Plot.windowY(
           { k: 3 },
-          { x: "year", y: "covered", stroke: "#2c7fb8", strokeWidth: 2 },
+          { x: "year", y: "members", stroke: "#c0392b", strokeWidth: 2 },
         ),
       ),
     ],
