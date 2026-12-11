@@ -18,7 +18,7 @@ asked if the respondent says no to the membership question.
 The first question goes into CPS's measure of union membership. The first and second go into
 CPS's measure of coverage by a collective bargaining agreement.
 
-There are real reasons to think that there is substantial and growing under-reporting for both
+There is likely substantial and growing under-reporting for both
 questions.
 
 ```js
