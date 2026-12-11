@@ -124,6 +124,9 @@ const render = (src) => {
       return "";
     })
     .replace(/\n{3,}/g, "\n\n")
+    // site-relative links (/assets/..., /2024/...) break in email; make them absolute
+    .replace(/\]\(\/(?!\/)/g, `](${siteUrl}/`)
+    .replace(/\b(href|src)="\/(?!\/)/g, `$1="${siteUrl}/`)
     .trim();
   return `${md}\n`;
 };
