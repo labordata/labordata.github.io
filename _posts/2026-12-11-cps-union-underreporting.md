@@ -268,7 +268,6 @@ display(
       ),
       Plot.lineY(
         cf.filter((d) => d.kind !== "CPS"),
-        {
           x: "year",
           y: "rate",
           stroke: "measure",
@@ -281,3 +280,38 @@ display(
   }),
 );
 ```
+
+## Data
+
+Union membership and coverage come from the CPS outgoing rotation groups, 1983–2025, via
+[IPUMS CPS](https://cps.ipums.org/). 
+
+**Postal workers.** The share in bargaining units comes from U.S. Postal Service headcounts by
+employment category, as tabulated by the Congressional Research Service:
+[RS22714](https://www.everycrsreport.com/files/20070829_RS22714_ef770ee630029c347b5ddd6c592a7bea95201e04.pdf)
+(1986–2006),
+[the 1990–2010 report](https://journalistsresource.org/wp-content/uploads/2013/02/U.S.-Postal-Service-Workforce-Size-and-Employment-Categories-1990-2010.pdf)
+and [RS22864](https://www.everycrsreport.com/reports/RS22864.html) (FY1995–FY2014). Clerks, mail
+handlers, city and rural carriers, and the non-career categories that bargain with them are in units
+represented by the APWU, NALC, NPMHU and NRLCA; casuals and postmaster relief are not. Years between
+reports are interpolated, and the share is held at its 2014 level after that. Union membership comes from
+the four unions' active members on their LM-2 reports (Schedule 13) to the
+[Office of Labor-Management Standards](https://olmsapps.dol.gov/olpdr/) for 2006, 2010 and 2014.
+
+**Railroad engineers and conductors.** The Railway Labor Act allows union-shop agreements in every state,
+and the Class I railroads' train and engine crews work under them. Their employment comes from the Surface
+Transportation Board's
+[Wage Statistics of Class I Railroads](https://www.stb.gov/wp-content/uploads/econdata/WS/Composite/2012/WS-Composite-2012.pdf).
+Short lines, which are partly union, make up the rest, which puts the true share at about 92–95%.
+
+**Groups with almost no union coverage.** Farmworkers and household workers are excluded from the National
+Labor Relations Act. The farmworker group leaves out the states with a farm bargaining law or known farm
+contracts (California, Hawaii, New York, Washington, Oregon, Arizona, Florida, Texas, Ohio, Michigan, North
+Carolina and Idaho), and the household group leaves out home care aides, who bargain under state law in
+several states.
+
+**How much does it matter?** The comparison applies the rise in postal and rail miss rates since 1983–87 to
+all union workers, taking 7.5% as the starting miss rate (from the 1977 match of CPS answers to employer
+records) and 1.3% false "yes" answers (the groups with almost no union coverage).
+
+The data behind the charts is [here](/assets/data/union-underreporting.json).
