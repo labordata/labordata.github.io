@@ -240,7 +240,7 @@ display(
     title:
       "Union membership and coverage, as reported and without the growth in under-reporting",
     caption:
-      "Solid lines are the CPS. Dashed lines remove the rise in under-reporting seen among postal workers and railroad engineers and conductors since 1983–87, assuming the same rise for all union workers. An illustration, not an estimate.",
+      "Solid lines are the CPS. Dashed lines remove the rise in under-reporting seen among postal workers and railroad engineers and conductors since 1983–87, assuming the same rise for all union workers.",
     height: 320,
     y: {
       label: "share of wage and salary workers",
