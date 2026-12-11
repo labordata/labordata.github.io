@@ -111,13 +111,8 @@ display(
     x: { label: null, tickFormat: "d" },
     color: {
       legend: true,
-      domain: [
-        "covered (CPS)",
-        "members (CPS)",
-        "true coverage",
-        "true members",
-      ],
-      range: ["#2c7fb8", "#c0392b", "#9ecae1", "#c0392b"],
+      domain: ["covered (CPS)", "members (CPS)", "true coverage"],
+      range: ["#2c7fb8", "#c0392b", "#9ecae1"],
     },
     marks: [
       Plot.areaY(postal, {
